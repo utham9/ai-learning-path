@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI Generalist Path — Learning Roadmap</title>
-  <meta name="description" content="A 6-phase, ~5-month AI engineering learning roadmap: prompt engineering, LLM APIs, RAG, agents, evals, and ecosystem intelligence." />
+  <meta name="description" content="An 8-phase, ~6-month AI engineering roadmap + a Beyond-Engineering career track: prompt & context engineering, LLM APIs, RAG, agents & MCP, evals, multimodal & voice, fine-tuning & local models, ecosystem intelligence, automation, and monetization." />
   <meta property="og:title" content="AI Generalist Path — Learning Roadmap" />
-  <meta property="og:description" content="6 phases · ~5 months · curated free + paid resources for becoming an AI generalist." />
+  <meta property="og:description" content="8 phases + a career track · ~6 months · curated free + paid resources for becoming an AI generalist." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>" />
   <style>
@@ -26,85 +26,124 @@
   <script type="text/babel" data-type="module" data-presets="react">
     const { useState } = React;
 
+    // ─────────────────────────────────────────────────────────────
+    // CORE ENGINEERING TRACK — the depth that makes you employable.
+    // ─────────────────────────────────────────────────────────────
     const phases = [
       {
         id: 1,
-        title: "Prompt Engineering Mastery",
+        title: "Prompt & Context Engineering",
         duration: "Weeks 1–3",
         color: "#F59E0B",
-        desc: "Go beyond basics. Learn structured techniques, systematic output evaluation, and multi-turn design — the craft layer every downstream skill depends on.",
-        skills: ["Chain-of-thought prompting", "Few-shot design", "ReAct patterns", "System prompt architecture", "Output evaluation", "Meta-prompting"],
+        desc: "Go beyond basics. Structured prompting is now 'context engineering' — deciding what the model sees, when, and how. The craft layer every downstream skill (RAG, agents, evals) depends on.",
+        skills: ["Chain-of-thought prompting", "Few-shot design", "ReAct patterns", "System prompt architecture", "Context engineering", "Output evaluation", "Meta-prompting"],
         resources: [
           { title: "Anthropic Prompt Engineering Docs", type: "docs", free: true, url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", note: "The canonical reference — read it fully, not just the sections you need." },
+          { title: "Effective Context Engineering for AI Agents (Anthropic)", type: "guide", free: true, url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", note: "The 2026 evolution of prompting. What separates a demo from a reliable agent — read it twice." },
           { title: "ChatGPT Prompt Engineering for Developers", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/", note: "Andrew Ng + OpenAI. 1 hr, highly practical, cross-model applicable." },
           { title: "Prompting Guide (DAIR.AI)", type: "guide", free: true, url: "https://www.promptingguide.ai/", note: "Comprehensive reference with advanced techniques and worked examples." },
           { title: "Learn Prompting", type: "guide", free: true, url: "https://learnprompting.org/docs/intro", note: "Open-source, community-maintained — great breadth across techniques." },
         ],
-        project: "Build a reusable prompt template library for your QA test generation use cases — with structured system prompts and explicit eval criteria per template."
+        project: "Build a reusable prompt + context template library for your QA test-generation use cases — structured system prompts, explicit eval criteria, and a documented context strategy per template."
       },
       {
         id: 2,
         title: "LLM APIs & Architecture",
         duration: "Weeks 4–6",
         color: "#6EE7B7",
-        desc: "Master API-level thinking: streaming, tool use, context window management, and cost-aware model routing. You know OpenRouter — now understand the why.",
-        skills: ["Function calling & tool use", "Streaming responses", "Context window strategy", "Model selection logic", "Token cost optimisation", "Batching & caching"],
+        desc: "Master API-level thinking: streaming, tool use, structured outputs, multimodal inputs, context-window management, and cost-aware model routing. You know OpenRouter — now understand the why.",
+        skills: ["Function calling & tool use", "Structured / JSON outputs", "Streaming responses", "Multimodal inputs", "Context window strategy", "Model selection logic", "Token cost optimisation", "Batching & caching"],
         resources: [
           { title: "Anthropic API Cookbook", type: "code", free: true, url: "https://github.com/anthropics/anthropic-cookbook", note: "Practical Claude API patterns — directly relevant to your stack." },
           { title: "Building Systems with the ChatGPT API", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/", note: "Teaches API-level pipeline thinking, not just prompting." },
           { title: "Simon Willison's Blog", type: "blog", free: true, url: "https://simonwillison.net/", note: "Best ongoing signal in the field. Filter to his LLM tag." },
-          { title: "OpenAI Cookbook", type: "code", free: true, url: "https://cookbook.openai.com/", note: "Patterns are cross-applicable. Especially cost and caching recipes." },
+          { title: "OpenAI Cookbook", type: "code", free: true, url: "https://cookbook.openai.com/", note: "Patterns are cross-applicable. Especially cost, caching, and structured-output recipes." },
         ],
         project: "Refactor your CI/CD monitoring pipeline to use streaming + structured tool use properly. Measure latency and cost before/after."
       },
       {
         id: 3,
         title: "RAG — Retrieval-Augmented Generation",
-        duration: "Weeks 7–11",
+        duration: "Weeks 7–10",
         color: "#A78BFA",
-        desc: "The most in-demand practical skill. Embeddings, vector databases, chunking strategies, hybrid search — end-to-end, then measure it properly.",
-        skills: ["Text embeddings", "Vector databases (Qdrant / pgvector)", "Chunking & indexing strategies", "Hybrid search (BM25 + semantic)", "RAG evaluation metrics", "Reranking"],
+        desc: "Still the most in-demand practical skill. Embeddings, vector databases, chunking strategies, hybrid search, reranking, and agentic RAG — end-to-end, then measure it properly.",
+        skills: ["Text embeddings", "Vector databases (Qdrant / pgvector)", "Chunking & indexing strategies", "Hybrid search (BM25 + semantic)", "Reranking", "Agentic RAG", "RAG evaluation metrics"],
         resources: [
           { title: "Building and Evaluating Advanced RAG", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/", note: "Best single course on RAG. Covers evals too — start here." },
           { title: "LangChain RAG Tutorials", type: "docs", free: true, url: "https://python.langchain.com/docs/tutorials/rag/", note: "You know LangChain — go straight to the advanced RAG recipes." },
           { title: "Qdrant Documentation & Tutorials", type: "docs", free: true, url: "https://qdrant.tech/documentation/tutorials/", note: "Best-in-class vector DB with excellent structured learning." },
           { title: "Greg Kamradt — Chunking Strategies (YouTube)", type: "guide", free: true, url: "https://www.youtube.com/@GregKamradt", note: "Practical benchmarks on chunking that you can act on directly." },
-          { title: "Hugging Face RAG Course", type: "course", free: true, url: "https://huggingface.co/learn/cookbook/rag_zephyr_langchain", note: "Open-source model perspective — useful for private/on-prem deployments." },
+          { title: "Hugging Face RAG Cookbook", type: "course", free: true, url: "https://huggingface.co/learn/cookbook/rag_zephyr_langchain", note: "Open-source model perspective — useful for private/on-prem deployments." },
         ],
         project: "Build a natural-language search layer over your team's SharePoint documents using RAG. Measure retrieval quality with recall@k metrics."
       },
       {
         id: 4,
-        title: "Agents & Orchestration",
-        duration: "Weeks 12–15",
+        title: "Agents, Orchestration & MCP",
+        duration: "Weeks 11–15",
         color: "#F472B6",
-        desc: "Build systems where LLMs plan, use tools, and coordinate. Go deep on LangGraph state machines — you've touched the surface, now go to production depth.",
-        skills: ["LangGraph state machines", "Tool / function design", "Multi-agent coordination", "Memory & persistence", "Human-in-the-loop", "Error handling & retries"],
+        desc: "2026's #1 skill. Build systems where LLMs plan, call tools, and coordinate. Go deep on LangGraph state machines AND the Model Context Protocol (MCP) — now the industry-standard way agents connect to tools and data.",
+        skills: ["LangGraph state machines", "MCP servers & clients", "Multi-agent coordination", "Tool / function design", "Memory & persistence", "Human-in-the-loop", "Error handling & retries"],
         resources: [
-          { title: "AI Agents in LangGraph (DeepLearning.ai)", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/", note: "The definitive starting point — taught by the LangChain team." },
+          { title: "Anthropic — Building Effective Agents", type: "guide", free: true, url: "https://www.anthropic.com/research/building-effective-agents", note: "First-principles thinking on when and how to use agents. Read this first." },
+          { title: "AI Agents in LangGraph (DeepLearning.ai)", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/", note: "Definitive starting point for orchestration — taught by the LangChain team." },
+          { title: "MCP: Build Rich-Context AI Apps with Anthropic", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/", note: "Free, ~1.5 hrs, taught by Anthropic. The fastest way to actually 'get' MCP." },
+          { title: "Model Context Protocol — Official Docs", type: "docs", free: true, url: "https://modelcontextprotocol.io/", note: "The standard itself. Build a server that exposes your own QA/CI tools to any agent." },
+          { title: "OpenAI Agents SDK", type: "docs", free: true, url: "https://openai.github.io/openai-agents-python/", note: "Lightweight, production-minded agent framework. Knowing LangGraph + this + CrewAI is a real differentiator." },
+          { title: "Multi-AI Agent Systems with CrewAI", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/", note: "Multi-agent patterns in an alternative framework." },
           { title: "LangGraph Official Docs", type: "docs", free: true, url: "https://langchain-ai.github.io/langgraph/", note: "Go deep on persistence, LangGraph Studio, and checkpointing." },
-          { title: "Multi-AI Agent Systems with CrewAI", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/", note: "Alternative framework — knowing both is a genuine differentiator." },
-          { title: "Anthropic — Building Effective Agents", type: "guide", free: true, url: "https://www.anthropic.com/research/building-effective-agents", note: "First-principles thinking on when and how to use agents. Read first." },
         ],
-        project: "Turn your CI/CD monitoring pipeline into a proper LangGraph agent with human-in-the-loop approval steps and persistent run memory."
+        project: "Turn your CI/CD monitoring pipeline into a LangGraph agent with human-in-the-loop approvals and persistent run memory — then expose its tools through your own MCP server so any client can drive it."
       },
       {
         id: 5,
         title: "Evals & Production Reliability",
-        duration: "Weeks 16–19",
+        duration: "Weeks 16–18",
         color: "#34D399",
         desc: "What separates demo-builders from engineers who ship. Learn to measure, trace, and improve LLM systems systematically — before users report it broken.",
-        skills: ["Evaluation framework design", "LLM-as-judge patterns", "LangSmith tracing", "Braintrust evals", "Observability & cost monitoring", "Prompt regression testing"],
+        skills: ["Evaluation framework design", "LLM-as-judge patterns", "LangSmith tracing", "Braintrust evals", "Observability & cost monitoring", "Prompt / agent regression testing"],
         resources: [
           { title: "Evaluating and Debugging Generative AI", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/evaluating-debugging-generative-ai/", note: "Foundational mental models for LLM evaluation — start here." },
           { title: "Hamel Husain's Eval Blog", type: "blog", free: true, url: "https://hamel.dev/blog/posts/evals/", note: "Best practitioner writing on evals anywhere. Read everything on this page." },
           { title: "LangSmith Documentation", type: "docs", free: true, url: "https://docs.smith.langchain.com/", note: "Tracing + evals for your LangChain/LangGraph stack. Free tier sufficient." },
           { title: "Braintrust", type: "tool", free: false, url: "https://www.braintrust.dev/", note: "Best standalone eval platform. Free tier works for personal projects." },
         ],
-        project: "Add an eval pipeline to jobping.pro's AI features. Define metrics, run weekly regression evals, catch regressions before they ship."
+        project: "Add an eval pipeline to jobping.pro's AI features. Define metrics, run weekly regression evals, catch regressions before they ship. This pairs perfectly with your QA background — it's QA for AI."
       },
       {
         id: 6,
+        title: "Multimodal, Voice & AI Coding Agents",
+        duration: "Weeks 19–21",
+        color: "#38BDF8",
+        desc: "The interface layer of 2026. Models now see, hear, and speak — and they write code. Learn to build with vision, image generation, and realtime voice, and to wield AI coding agents as a force multiplier.",
+        skills: ["Vision / image understanding", "Image generation", "Speech-to-text & TTS", "Realtime voice agents", "AI coding agents (Cursor / Claude Code)", "Spec-driven & 'vibe' coding"],
+        resources: [
+          { title: "Building AI Voice Agents for Production", type: "course", free: true, url: "https://www.deeplearning.ai/short-courses/building-ai-voice-agents-for-production/", note: "STT → LLM → TTS, latency, and turn-taking — build a working voice agent in Python." },
+          { title: "OpenAI Realtime API Guide", type: "docs", free: true, url: "https://platform.openai.com/docs/guides/realtime", note: "Low-latency speech-to-speech. The backbone of modern voice agents." },
+          { title: "Claude Vision / Multimodal Docs", type: "docs", free: true, url: "https://docs.anthropic.com/en/docs/build-with-claude/vision", note: "Feed images into your pipeline — e.g. parse screenshots of failed test runs into structured data." },
+          { title: "Claude Code Documentation", type: "docs", free: true, url: "https://docs.claude.com/en/docs/claude-code/overview", note: "You already use it — go deeper: subagents, hooks, MCP, and headless automation." },
+          { title: "Cursor Documentation", type: "docs", free: true, url: "https://docs.cursor.com/", note: "The other dominant AI IDE. Knowing both coding agents well speeds up everything else on this list." },
+        ],
+        project: "Add one multimodal feature to jobping.pro — e.g. parse job-posting screenshots into structured fields with vision, or a voice query interface over your RAG layer. Ship it with an AI coding agent and note the time saved."
+      },
+      {
+        id: 7,
+        title: "Fine-tuning, Open & Local Models",
+        duration: "Weeks 22–24",
+        color: "#FB923C",
+        desc: "Know when NOT to call an API. Fine-tuning, running open models (Llama / Qwen / DeepSeek), quantization, and local/self-hosted serving — for cost, privacy, latency, and on-prem use cases your API stack can't cover.",
+        skills: ["When to fine-tune vs RAG vs prompt", "LoRA / QLoRA (PEFT)", "Open models (Llama / Qwen / DeepSeek)", "Quantization", "Local inference (Ollama)", "Production serving (vLLM)", "Cost / latency tradeoffs"],
+        resources: [
+          { title: "Finetuning Large Language Models (DeepLearning.ai)", type: "course", free: true, url: "https://www.deeplearning.ai/courses/finetuning-large-language-models/", note: "Start here — when fine-tuning is worth it, and how it actually works." },
+          { title: "Hugging Face — Learn / LLM Course", type: "course", free: true, url: "https://huggingface.co/learn", note: "The open-model ecosystem's home. Work through the LLM and PEFT material." },
+          { title: "Unsloth Documentation", type: "docs", free: true, url: "https://docs.unsloth.ai/", note: "Fast, low-VRAM LoRA fine-tuning. Free notebooks you can run on a single GPU / Colab." },
+          { title: "Ollama", type: "tool", free: true, url: "https://ollama.com/", note: "Run Llama / Qwen / DeepSeek locally in minutes. Best way to build intuition cheaply." },
+          { title: "vLLM Documentation", type: "docs", free: true, url: "https://docs.vllm.ai/", note: "High-throughput serving for when a self-hosted model goes to production." },
+        ],
+        project: "Pick one narrow jobping.pro task (e.g. classify / route job postings or test failures). Fine-tune a small open model OR run one locally via Ollama, then benchmark quality + cost vs your current OpenRouter setup. Write up the decision."
+      },
+      {
+        id: 8,
         title: "Ecosystem Intelligence",
         duration: "Ongoing",
         color: "#60A5FA",
@@ -121,6 +160,119 @@
       }
     ];
 
+    // ─────────────────────────────────────────────────────────────
+    // BEYOND ENGINEERING — the career arsenal (inspired by Outskill).
+    // Run this in parallel with the core track, not strictly after it.
+    // ─────────────────────────────────────────────────────────────
+    const beyond = [
+      {
+        id: 101,
+        title: "Workflow Automation & AI Tooling",
+        duration: "Parallel · pick up from Phase 2",
+        color: "#FBBF24",
+        desc: "The fastest way to turn skills into visible value — and the backbone of the AI-automation-agency model. Chain AI into real operational workflows with no-code / low-code tools, then graduate to code when it pays off.",
+        skills: ["n8n / Make / Zapier", "Workflow design", "API + webhook glue", "Tool & workflow deep-dives", "Automation → agent migration path"],
+        resources: [
+          { title: "n8n (open-source automation)", type: "tool", free: true, url: "https://n8n.io/", note: "Self-hostable, code-friendly. The favourite of technical automation builders." },
+          { title: "Make", type: "tool", free: false, url: "https://www.make.com/", note: "Visual, fast to prototype. Generous free tier to learn the patterns." },
+          { title: "Zapier AI", type: "tool", free: false, url: "https://zapier.com/ai", note: "Widest app coverage. Good for client work where integrations matter most." },
+        ],
+        project: "Automate one real workflow end-to-end: e.g. inbound email → summarise → extract action items → log to Notion/Sheets. Then re-build the same flow in code so you understand the tradeoff."
+      },
+      {
+        id: 102,
+        title: "Productize, Sell & the Agency Model",
+        duration: "Parallel · start after Phase 4",
+        color: "#34D399",
+        desc: "Engineering depth is the moat; this is how you monetise it. The 2026 patterns that work: narrow-niche micro-SaaS ($19–79/mo), and the AI-automation agency (setup fee + monthly retainer). Specialise — generic AI services are a race to the bottom.",
+        skills: ["Niche selection", "Pricing & packaging", "Productized services", "AI agency model", "Distribution (SEO / build-in-public)", "Outcome-based selling"],
+        resources: [
+          { title: "Indie Hackers", type: "blog", free: true, url: "https://www.indiehackers.com/", note: "Real solo-founder case studies and revenue numbers. Study the AI micro-SaaS ones." },
+          { title: "Greg Isenberg (YouTube)", type: "guide", free: true, url: "https://www.youtube.com/@GregIsenberg", note: "Niche product ideas + the AI-agency / community playbooks, in practical depth." },
+          { title: "Lenny's Newsletter", type: "newsletter", free: false, url: "https://www.lennysnewsletter.com/", note: "Product, pricing, and growth. The free posts alone are worth it." },
+        ],
+        project: "Package ONE of your milestone projects into a paid offer — a $19–79/mo micro-tool, or a productized 'setup fee + retainer' automation service. Goal: one paying user (or a signed LOI)."
+      },
+      {
+        id: 103,
+        title: "Modern-MBA Lite: Strategy, ROI & Brand",
+        duration: "Parallel · ongoing",
+        color: "#A78BFA",
+        desc: "The generalist's edge is translating AI into business outcomes — and being known for it. Learn to frame ROI, drive AI adoption, and build a public track record from the projects you're already shipping.",
+        skills: ["AI adoption strategy", "ROI / business-case framing", "Case studies", "Build-in-public", "Personal brand & portfolio"],
+        resources: [
+          { title: "a16z — AI commentary", type: "blog", free: true, url: "https://a16z.com/ai/", note: "Where the market is heading and why — useful framing for strategy and positioning." },
+          { title: "McKinsey — State of AI", type: "research", free: true, url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai", note: "The numbers and language executives use. Borrow them for your ROI cases." },
+          { title: "Arvid Kahl — Building in Public", type: "blog", free: true, url: "https://www.arvidkahl.com/", note: "The definitive playbook on audience-building as a technical founder. Turn each milestone into a write-up." },
+        ],
+        project: "Write a one-page case study + ROI memo for one milestone project (problem → approach → measurable result), and publish it. That artifact doubles as portfolio AND sales material."
+      }
+    ];
+
+    // ─────────────────────────────────────────────────────────────
+    // CAPSTONE PROJECTS — generic, genuinely fun builds, laddered
+    // Easy → Medium → Hard. Each is a shippable, showcaseable artifact.
+    // ─────────────────────────────────────────────────────────────
+    const capstones = [
+      {
+        id: "C1",
+        title: "Infinite Quest — an AI text adventure",
+        difficulty: "Easy",
+        tag: "Phases 1 · 2 · a weekend",
+        color: "#34D399",
+        problem: "Build a 'choose your own adventure' where an LLM is the dungeon master — it improvises the story, tracks your inventory and health, and reacts to literally anything you type. Endlessly replayable, because no two runs are ever the same.",
+        audience: "Gamers, storytelling fans, and anyone who wants their first AI project to feel like play instead of homework.",
+        shipAs: "A single-page web app (or CLI) you can hand to friends. A perfect first portfolio piece — it makes prompt & context engineering visible and fun.",
+        skills: ["System prompt design", "Context / state management", "Streaming responses", "Structured output", "Basic tool use"],
+        requirements: [
+          "A system prompt that defines the world, tone, and rules of the game",
+          "Persistent game state (inventory, location, HP) carried in context each turn",
+          "Streaming output so the story types itself out live",
+          "A 'roll the dice' tool the model calls to make outcomes random",
+          "Save / restore a run, plus a clean 'new game' reset",
+          "Stretch: narrate each scene with text-to-speech (Phase 6)"
+        ]
+      },
+      {
+        id: "C2",
+        title: "Chat with a Universe — a RAG expert bot",
+        difficulty: "Medium",
+        tag: "Phases 2 · 3 · 5 · 1–2 weeks",
+        color: "#FBBF24",
+        problem: "Pick something you're obsessed with — a book series, a game's lore, a sport's stats, an artist's discography — and build a bot that genuinely knows it and cites its sources. The fun is choosing the domain; the skill is making retrieval actually accurate.",
+        audience: "Fandom communities, hobbyists, and educators — anyone who'd love to 'talk to' a body of knowledge they care about.",
+        shipAs: "A deployed chat app with citations. It shows the single most in-demand skill (RAG) end-to-end — recruiters get it instantly.",
+        skills: ["Embeddings", "Vector DB (Qdrant / pgvector)", "Chunking", "Hybrid search + reranking", "Citations", "recall@k evals"],
+        requirements: [
+          "Ingest and chunk a corpus you love; store embeddings in a vector DB",
+          "Hybrid retrieval (keyword + semantic) with a reranking step",
+          "Every answer cites the exact source passages it used",
+          "A labelled question set + a recall@k retrieval eval",
+          "Graceful 'I don't know' when the answer isn't in the corpus",
+          "Stretch: add voice chat or image inputs (Phase 6)"
+        ]
+      },
+      {
+        id: "C3",
+        title: "Agent Arena — AI agents play Werewolf",
+        difficulty: "Hard",
+        tag: "Phases 4 · 5 · 7 · 3–4 weeks",
+        color: "#FB7185",
+        problem: "Drop several LLM agents into a social-deduction game (Werewolf / Mafia): each gets a secret role, then they discuss, lie, accuse, and vote — refereed by a game-master agent. Wildly fun to watch, and one of the best ways to actually learn multi-agent orchestration, memory, and tool use.",
+        audience: "AI tinkerers and agent builders who want a portfolio piece that makes people go 'wait — the AIs are bluffing each other?'",
+        shipAs: "A web app that runs and replays games, plus a writeup. A real multi-agent system — the 2026 skill everyone's hiring for — packaged as something delightful.",
+        skills: ["Multi-agent coordination", "LangGraph orchestration", "MCP / tool use", "Per-agent memory", "Win-rate & deception evals", "Fine-tuning (stretch)"],
+        requirements: [
+          "A game-master agent that enforces rules, phases, and turn order",
+          "Multiple player agents, each with a hidden role and private memory",
+          "Tools (via MCP) for game actions: accuse, vote, use night power",
+          "A visible transcript and replay of every game",
+          "Evals: win-rate by role, and whether agents lie convincingly",
+          "Stretch: fine-tune a small open model to play one role (Phase 7)"
+        ]
+      }
+    ];
+
     const typeEmoji = {
       course: "🎓", docs: "📚", blog: "✍️", code: "💻",
       guide: "🗺️", tool: "🔧", podcast: "🎙️", newsletter: "📬", research: "🔬"
@@ -133,17 +285,242 @@
       return `${r},${g},${b}`;
     }
 
+    function PhaseCard({ phase, index, isOpen, onToggle, checked, toggle }) {
+      const rgb = hexToRgb(phase.color);
+      const phaseChecked = phase.resources.filter((_, i) => checked[`${phase.id}-${i}`]).length;
+
+      return (
+        <div style={{
+          background: "#0F1629",
+          border: `1px solid ${isOpen ? `rgba(${rgb},0.3)` : "#1A2540"}`,
+          borderLeft: `3px solid ${phase.color}`,
+          borderRadius: 8,
+          overflow: "hidden",
+          transition: "border-color 0.2s"
+        }}>
+
+          {/* Header */}
+          <div
+            onClick={onToggle}
+            style={{ display: "flex", alignItems: "center", gap: 13, padding: "14px 16px", cursor: "pointer", userSelect: "none" }}
+          >
+            <div style={{
+              minWidth: 26, height: 26, padding: "0 7px", borderRadius: 13,
+              background: `rgba(${rgb},0.12)`,
+              border: `1.5px solid ${phase.color}`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: "monospace", fontSize: 10, color: phase.color, flexShrink: 0
+            }}>{index}</div>
+
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 2, lineHeight: 1.3 }}>{phase.title}</div>
+              <div style={{ fontSize: 11, color: "#4D6080" }}>{phase.duration}</div>
+            </div>
+
+            {phaseChecked > 0 && (
+              <span style={{ fontFamily: "monospace", fontSize: 11, color: phase.color }}>
+                {phaseChecked}/{phase.resources.length}
+              </span>
+            )}
+
+            <span style={{ color: "#344A66", fontSize: 20, lineHeight: 1, transform: isOpen ? "rotate(90deg)" : "none", transition: "transform 0.2s" }}>›</span>
+          </div>
+
+          {/* Body */}
+          {isOpen && (
+            <div style={{ padding: "0 16px 20px", borderTop: "1px solid #1A2540" }}>
+
+              <p style={{ fontSize: 12.5, color: "#6A8098", lineHeight: 1.65, margin: "14px 0 16px" }}>
+                {phase.desc}
+              </p>
+
+              {/* Skills */}
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 8 }}>Skills</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 18 }}>
+                {phase.skills.map(s => (
+                  <span key={s} style={{
+                    padding: "3px 10px", borderRadius: 20,
+                    background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.25)`,
+                    fontSize: 11, color: phase.color
+                  }}>{s}</span>
+                ))}
+              </div>
+
+              {/* Resources */}
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 9 }}>Resources</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 7, marginBottom: phase.project ? 16 : 0 }}>
+                {phase.resources.map((r, i) => {
+                  const key = `${phase.id}-${i}`;
+                  const done = !!checked[key];
+                  return (
+                    <div key={i} style={{
+                      display: "flex", alignItems: "flex-start", gap: 9,
+                      padding: "9px 11px", background: "#080C14",
+                      border: `1px solid ${done ? `rgba(${rgb},0.3)` : "#141D2E"}`,
+                      borderRadius: 6, transition: "border-color 0.2s"
+                    }}>
+                      <input
+                        type="checkbox"
+                        checked={done}
+                        onChange={(e) => toggle(key, e)}
+                        style={{ marginTop: 2, accentColor: phase.color, cursor: "pointer", flexShrink: 0 }}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                          <span style={{ fontSize: 11 }}>{typeEmoji[r.type] || "📄"}</span>
+                          <a
+                            href={r.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                              fontSize: 13, fontWeight: 500,
+                              color: done ? "#3D5070" : "#A0B8CC",
+                              textDecoration: done ? "line-through" : "none"
+                            }}
+                            onClick={e => e.stopPropagation()}
+                          >
+                            {r.title}
+                          </a>
+                          <span style={{
+                            fontSize: 9, fontFamily: "monospace", padding: "1px 6px", borderRadius: 3, fontWeight: 700,
+                            background: r.free ? "#062015" : "#200A05",
+                            color: r.free ? "#34D399" : "#FCA5A5",
+                            border: `1px solid ${r.free ? "#0A3020" : "#3A1208"}`
+                          }}>
+                            {r.free ? "FREE" : "PAID"}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: 11, color: "#3D5070", marginTop: 3 }}>{r.note}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Milestone */}
+              {phase.project && (
+                <div style={{ padding: "11px 13px", background: `rgba(${rgb},0.07)`, border: `1px solid rgba(${rgb},0.18)`, borderRadius: 6 }}>
+                  <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: phase.color, marginBottom: 5 }}>
+                    📌 Milestone Project
+                  </div>
+                  <div style={{ fontSize: 12.5, color: "#8AA8BC", lineHeight: 1.6 }}>{phase.project}</div>
+                </div>
+              )}
+
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function CapstoneCard({ cap, index, isOpen, onToggle, capDone, toggleCap }) {
+      const rgb = hexToRgb(cap.color);
+      const done = cap.requirements.filter((_, i) => capDone[`${cap.id}-${i}`]).length;
+
+      return (
+        <div style={{
+          background: "#0F1629",
+          border: `1px solid ${isOpen ? `rgba(${rgb},0.3)` : "#1A2540"}`,
+          borderLeft: `3px solid ${cap.color}`,
+          borderRadius: 8, overflow: "hidden", transition: "border-color 0.2s"
+        }}>
+          {/* Header */}
+          <div onClick={onToggle}
+            style={{ display: "flex", alignItems: "center", gap: 13, padding: "14px 16px", cursor: "pointer", userSelect: "none" }}>
+            <div style={{
+              minWidth: 26, height: 26, padding: "0 7px", borderRadius: 13,
+              background: `rgba(${rgb},0.12)`, border: `1.5px solid ${cap.color}`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: "monospace", fontSize: 10, color: cap.color, flexShrink: 0
+            }}>{index}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 2, lineHeight: 1.3 }}>{cap.title}</div>
+              <div style={{ fontSize: 11, color: "#4D6080" }}>{cap.tag}</div>
+            </div>
+            <span style={{ fontFamily: "monospace", fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", padding: "2px 7px", borderRadius: 4, background: `rgba(${rgb},0.14)`, color: cap.color, border: `1px solid rgba(${rgb},0.45)`, flexShrink: 0 }}>{cap.difficulty}</span>
+            {done > 0 && (
+              <span style={{ fontFamily: "monospace", fontSize: 11, color: cap.color }}>
+                {done}/{cap.requirements.length}
+              </span>
+            )}
+            <span style={{ color: "#344A66", fontSize: 20, lineHeight: 1, transform: isOpen ? "rotate(90deg)" : "none", transition: "transform 0.2s" }}>›</span>
+          </div>
+
+          {/* Body */}
+          {isOpen && (
+            <div style={{ padding: "0 16px 20px", borderTop: "1px solid #1A2540" }}>
+
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", margin: "14px 0 6px" }}>Problem</div>
+              <p style={{ fontSize: 12.5, color: "#8AA8BC", lineHeight: 1.65, margin: "0 0 14px" }}>{cap.problem}</p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
+                <div style={{ flex: "1 1 220px", padding: "10px 12px", background: "#080C14", border: "1px solid #141D2E", borderRadius: 6 }}>
+                  <div style={{ fontFamily: "monospace", fontSize: 9.5, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 5 }}>🎯 Target audience</div>
+                  <div style={{ fontSize: 12, color: "#6A8098", lineHeight: 1.55 }}>{cap.audience}</div>
+                </div>
+                <div style={{ flex: "1 1 220px", padding: "10px 12px", background: `rgba(${rgb},0.07)`, border: `1px solid rgba(${rgb},0.18)`, borderRadius: 6 }}>
+                  <div style={{ fontFamily: "monospace", fontSize: 9.5, letterSpacing: "1.5px", textTransform: "uppercase", color: cap.color, marginBottom: 5 }}>🧩 Showcase as a skill</div>
+                  <div style={{ fontSize: 12, color: "#8AA8BC", lineHeight: 1.55 }}>{cap.shipAs}</div>
+                </div>
+              </div>
+
+              {/* Skills */}
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 8 }}>Skills showcased</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 16 }}>
+                {cap.skills.map(s => (
+                  <span key={s} style={{ padding: "3px 10px", borderRadius: 20, background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.25)`, fontSize: 11, color: cap.color }}>{s}</span>
+                ))}
+              </div>
+
+              {/* Requirements checklist */}
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 9 }}>Requirements / acceptance criteria</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {cap.requirements.map((req, i) => {
+                  const key = `${cap.id}-${i}`;
+                  const c = !!capDone[key];
+                  return (
+                    <label key={i} style={{ display: "flex", alignItems: "flex-start", gap: 9, padding: "8px 11px", background: "#080C14", border: `1px solid ${c ? `rgba(${rgb},0.3)` : "#141D2E"}`, borderRadius: 6, cursor: "pointer" }}>
+                      <input type="checkbox" checked={c} onChange={(e) => toggleCap(key, e)} style={{ marginTop: 2, accentColor: cap.color, cursor: "pointer", flexShrink: 0 }} />
+                      <span style={{ fontSize: 12.5, color: c ? "#3D5070" : "#9FB4CC", lineHeight: 1.5, textDecoration: c ? "line-through" : "none" }}>{req}</span>
+                    </label>
+                  );
+                })}
+              </div>
+
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function SectionLabel({ kicker, title, sub }) {
+      return (
+        <div style={{ margin: "30px 0 12px" }}>
+          <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "2px", textTransform: "uppercase", color: "#3D5070", marginBottom: 5 }}>{kicker}</div>
+          <div style={{ fontSize: 17, fontWeight: 700, color: "#DDE4EF" }}>{title}</div>
+          {sub && <div style={{ fontSize: 12, color: "#4D6080", marginTop: 3, lineHeight: 1.5 }}>{sub}</div>}
+        </div>
+      );
+    }
+
     function App() {
       const [openId, setOpenId] = useState(1);
       const [checked, setChecked] = useState({});
+      const [capDone, setCapDone] = useState({});
 
-      const totalRes = phases.reduce((s, p) => s + p.resources.length, 0);
+      const all = [...phases, ...beyond];
+      const totalRes = all.reduce((s, p) => s + p.resources.length, 0);
       const doneCount = Object.values(checked).filter(Boolean).length;
       const pct = Math.round((doneCount / totalRes) * 100);
 
       const toggle = (key, e) => {
         e.stopPropagation();
         setChecked(prev => ({ ...prev, [key]: !prev[key] }));
+      };
+
+      const toggleCap = (key, e) => {
+        e.stopPropagation();
+        setCapDone(prev => ({ ...prev, [key]: !prev[key] }));
       };
 
       return (
@@ -159,7 +536,7 @@
                 AI Generalist Path
               </div>
               <div style={{ fontSize: 13, color: "#4D6080", marginBottom: 18 }}>
-                6 phases · ~5 months · built around your existing stack
+                8 phases · career track · 3 capstones · ~6 months · built around your stack
               </div>
 
               {/* Progress */}
@@ -173,148 +550,69 @@
               </div>
             </div>
 
-            {/* Baseline */}
-            <div style={{ marginBottom: 22, padding: "12px 14px", background: "#0F1629", border: "1px solid #1E2B44", borderLeft: "3px solid #F59E0B", borderRadius: 6 }}>
-              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B", marginBottom: 6 }}>
-                Your Head Start
+            {/* How to use */}
+            <div style={{ marginBottom: 6, padding: "12px 14px", background: "#0F1629", border: "1px solid #16223B", borderRadius: 6 }}>
+              <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6EE7B7", marginBottom: 6 }}>
+                How to use this
               </div>
               <div style={{ fontSize: 12.5, color: "#5A7090", lineHeight: 1.65 }}>
-                You already have <span style={{ color: "#B0C2D8", fontWeight: 600 }}>LangChain/LangGraph basics, OpenRouter routing, Claude Code, CI/CD awareness, and QA discipline.</span>{" "}
-                Skip the "what is an LLM" content — jump to Phase 2 or later in most courses.
+                Phases 1–8 are the <span style={{ color: "#B0C2D8", fontWeight: 600 }}>core engineering track</span> (sequential, depth-first). The <span style={{ color: "#B0C2D8", fontWeight: 600 }}>Beyond Engineering</span> track runs in parallel — don't wait until the end to start shipping and monetising. Every milestone builds on your real projects (jobping.pro, CI/CD pipeline, SharePoint, QA), so your portfolio grows as you learn.
               </div>
             </div>
 
-            {/* Phases */}
+            {/* CORE PHASES */}
+            <SectionLabel kicker="Core Track" title="AI Engineering Foundations" sub="Depth-first. This is the part that makes you genuinely hireable, not just conversant." />
             <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-              {phases.map((phase, idx) => {
-                const isOpen = openId === phase.id;
-                const rgb = hexToRgb(phase.color);
-                const phaseChecked = phase.resources.filter((_, i) => checked[`${phase.id}-${i}`]).length;
-
-                return (
-                  <div key={phase.id} style={{
-                    background: "#0F1629",
-                    border: `1px solid ${isOpen ? `rgba(${rgb},0.3)` : "#1A2540"}`,
-                    borderLeft: `3px solid ${phase.color}`,
-                    borderRadius: 8,
-                    overflow: "hidden",
-                    transition: "border-color 0.2s"
-                  }}>
-
-                    {/* Header */}
-                    <div
-                      onClick={() => setOpenId(isOpen ? null : phase.id)}
-                      style={{ display: "flex", alignItems: "center", gap: 13, padding: "14px 16px", cursor: "pointer", userSelect: "none" }}
-                    >
-                      <div style={{
-                        width: 26, height: 26, borderRadius: "50%",
-                        background: `rgba(${rgb},0.12)`,
-                        border: `1.5px solid ${phase.color}`,
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        fontFamily: "monospace", fontSize: 10, color: phase.color, flexShrink: 0
-                      }}>{idx + 1}</div>
-
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 2, lineHeight: 1.3 }}>{phase.title}</div>
-                        <div style={{ fontSize: 11, color: "#4D6080" }}>{phase.duration}</div>
-                      </div>
-
-                      {phaseChecked > 0 && (
-                        <span style={{ fontFamily: "monospace", fontSize: 11, color: phase.color }}>
-                          {phaseChecked}/{phase.resources.length}
-                        </span>
-                      )}
-
-                      <span style={{ color: "#344A66", fontSize: 20, lineHeight: 1, transform: isOpen ? "rotate(90deg)" : "none", transition: "transform 0.2s" }}>›</span>
-                    </div>
-
-                    {/* Body */}
-                    {isOpen && (
-                      <div style={{ padding: "0 16px 20px", borderTop: "1px solid #1A2540" }}>
-
-                        <p style={{ fontSize: 12.5, color: "#6A8098", lineHeight: 1.65, margin: "14px 0 16px" }}>
-                          {phase.desc}
-                        </p>
-
-                        {/* Skills */}
-                        <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 8 }}>Skills</div>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 18 }}>
-                          {phase.skills.map(s => (
-                            <span key={s} style={{
-                              padding: "3px 10px", borderRadius: 20,
-                              background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.25)`,
-                              fontSize: 11, color: phase.color
-                            }}>{s}</span>
-                          ))}
-                        </div>
-
-                        {/* Resources */}
-                        <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#3D5070", marginBottom: 9 }}>Resources</div>
-                        <div style={{ display: "flex", flexDirection: "column", gap: 7, marginBottom: phase.project ? 16 : 0 }}>
-                          {phase.resources.map((r, i) => {
-                            const key = `${phase.id}-${i}`;
-                            const done = !!checked[key];
-                            return (
-                              <div key={i} style={{
-                                display: "flex", alignItems: "flex-start", gap: 9,
-                                padding: "9px 11px", background: "#080C14",
-                                border: `1px solid ${done ? `rgba(${rgb},0.3)` : "#141D2E"}`,
-                                borderRadius: 6, transition: "border-color 0.2s"
-                              }}>
-                                <input
-                                  type="checkbox"
-                                  checked={done}
-                                  onChange={(e) => toggle(key, e)}
-                                  style={{ marginTop: 2, accentColor: phase.color, cursor: "pointer", flexShrink: 0 }}
-                                />
-                                <div style={{ flex: 1, minWidth: 0 }}>
-                                  <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                                    <span style={{ fontSize: 11 }}>{typeEmoji[r.type] || "📄"}</span>
-                                    <a
-                                      href={r.url}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      style={{
-                                        fontSize: 13, fontWeight: 500,
-                                        color: done ? "#3D5070" : "#A0B8CC",
-                                        textDecoration: done ? "line-through" : "none"
-                                      }}
-                                      onClick={e => e.stopPropagation()}
-                                    >
-                                      {r.title}
-                                    </a>
-                                    <span style={{
-                                      fontSize: 9, fontFamily: "monospace", padding: "1px 6px", borderRadius: 3, fontWeight: 700,
-                                      background: r.free ? "#062015" : "#200A05",
-                                      color: r.free ? "#34D399" : "#FCA5A5",
-                                      border: `1px solid ${r.free ? "#0A3020" : "#3A1208"}`
-                                    }}>
-                                      {r.free ? "FREE" : "PAID"}
-                                    </span>
-                                  </div>
-                                  <div style={{ fontSize: 11, color: "#3D5070", marginTop: 3 }}>{r.note}</div>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* Milestone */}
-                        {phase.project && (
-                          <div style={{ padding: "11px 13px", background: `rgba(${rgb},0.07)`, border: `1px solid rgba(${rgb},0.18)`, borderRadius: 6 }}>
-                            <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: phase.color, marginBottom: 5 }}>
-                              📌 Milestone Project
-                            </div>
-                            <div style={{ fontSize: 12.5, color: "#8AA8BC", lineHeight: 1.6 }}>{phase.project}</div>
-                          </div>
-                        )}
-
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+              {phases.map((phase, idx) => (
+                <PhaseCard
+                  key={phase.id}
+                  phase={phase}
+                  index={idx + 1}
+                  isOpen={openId === phase.id}
+                  onToggle={() => setOpenId(openId === phase.id ? null : phase.id)}
+                  checked={checked}
+                  toggle={toggle}
+                />
+              ))}
             </div>
+
+            {/* BEYOND ENGINEERING */}
+            <SectionLabel kicker="Career Arsenal" title="Beyond Engineering" sub="Run in parallel. Skills alone don't pay — this turns them into income, leverage, and a track record." />
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              {beyond.map((phase, idx) => (
+                <PhaseCard
+                  key={phase.id}
+                  phase={phase}
+                  index={"B" + (idx + 1)}
+                  isOpen={openId === phase.id}
+                  onToggle={() => setOpenId(openId === phase.id ? null : phase.id)}
+                  checked={checked}
+                  toggle={toggle}
+                />
+              ))}
+            </div>
+
+            {/* CAPSTONES */}
+            <SectionLabel kicker="Prove It · Build for Fun" title="Capstone Projects" sub="Three projects laddered Easy → Medium → Hard — picked to be genuinely fun to build. Each turns the phases into one shippable, showcaseable artifact." />
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              {capstones.map((cap) => (
+                <CapstoneCard
+                  key={cap.id}
+                  cap={cap}
+                  index={cap.id}
+                  isOpen={openId === cap.id}
+                  onToggle={() => setOpenId(openId === cap.id ? null : cap.id)}
+                  capDone={capDone}
+                  toggleCap={toggleCap}
+                />
+              ))}
+            </div>
+
+            {/* Footer note */}
+            <div style={{ marginTop: 26, fontSize: 11, color: "#2F4666", lineHeight: 1.6, textAlign: "center" }}>
+              Progress is tracked per session (in memory). Built on the AI Generalist Path · merged best-of-both + 2026 trends.
+            </div>
+
           </div>
         </div>
       );
